@@ -9,5 +9,38 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-082925-CE38-daugherty-latin-tableaux-conjecture63",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $k\\ge 5$, let $\\lambda$ have one row of each length from $k$ down to $4$, followed by two rows of length $3$. Thus $\\lambda=(k,k-1,\\ldots,4,3,3)$. Prove that \n\n$$\\operatorname{LT}(\\lambda)=9\\cdot 4^{k-3}.$$",
+          "title": "Daugherty et al., Counting and Constructing Latin Tableaux, Conjecture 6.3",
+          "value": "The formula gives the exact number of Latin tableaux in this family and shows that adding the next longest row quadruples the count."
+        },
+        "zh": {
+          "statement": "对任意整数 $k\\ge 5$，令分拆 $\\lambda$ 的行长从 $k$ 到 $4$ 逐一递减，最后再接两个长度为 $3$ 的行，即 $\\lambda=(k,k-1,\\ldots,4,3,3)$。证明\n\n$$\\operatorname{LT}(\\lambda)=9\\cdot 4^{k-3}.$$",
+          "title": "Daugherty 等人《拉丁表的计数与构造》猜想 6.3",
+          "value": "这一公式给出这族形状的拉丁表精确数目，并表明在顶部添入下一个更长的行时，填法总数变为原来的四倍。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Spencer Daugherty",
+          "Michaela Fahnestock",
+          "Shawn Huxtable",
+          "Michael Larson",
+          "Nourah Al Munayes",
+          "Storey Peacock"
+        ],
+        "locator": "§6, Conjecture 6.3, printed and PDF p. 12.",
+        "path": "README.md",
+        "prior_credit": "Daugherty, Fahnestock, Huxtable, Larson, Al Munayes, and Peacock posed Conjecture 6.3 in arXiv:2610.29291v1. The cited TrureTuring theorem Counting.conjecture63_integer proves the complete count for every integer parameter in the source range.",
+        "revision": "a8717cbf6244ce609302b2a31cb9d087b959860f",
+        "sha256": "c8b8e208c1b9a15267631c62fe911068da82ae0ca7601ad4bae86178a09b0dc8"
+      },
+      "state": "preparing",
+      "target_digest": "706c6329327d14905a3c5ad03e0c17b3ac0030d5f6425e8d2da23d9af6203f51"
+    }
+  }
 }
