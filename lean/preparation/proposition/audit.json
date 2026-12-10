@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At k = 5 the range produces rows of lengths five and four, followed by three and three. Parameters below five are outside the claim.",
+      "clause": "integer-parameter-and-shape",
+      "conclusion": "The count uses precisely that ordered list of row lengths for every parameter in the stated range.",
+      "definitions": "Adding four to the k−3 range entries and reversing gives the row lengths from k down to four. The list then appends two rows of length three.",
+      "dependencies": "The shape uses only the input parameter and ordinary list and natural-number operations. The last line of the target supplies its integer domain.",
+      "hypotheses": "The lower bound is the full parameter hypothesis. It makes the conversion to a natural number exact and the natural subtraction by three agree with integer subtraction.",
+      "nonvacuity": "The parameter range includes five and is unbounded. Each admissible parameter produces a genuine nonempty Young diagram.",
+      "quantifiers": "The target quantifies over every integer k and imposes the source bound 5 ≤ k. The partition is determined by k.",
+      "scope_and_credit": "This matches the family in Daugherty et al., arXiv:2610.29291v1, §6, Conjecture 6.3. The other conjectures in that section concern different shape comparisons.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A shorter row contributes cells only for its actual indices. Conversion from mathematical one-based labels leaves the diagram and its column alignment intact.",
+      "clause": "fixed-diagram-integer-fillings",
+      "conclusion": "Cells at different positions remain distinct even if their rows have equal lengths. The diagram type contains no additional cells.",
+      "definitions": "The dependent pair type implements left alignment by starting column indices at zero in each row, with precisely the row length as its bound.",
+      "dependencies": "The cell and filling definitions use Fin, dependent pairs, and the integer type in frozen Target.lean.",
+      "hypotheses": "The lengths come from the displayed partition. The row and column conditions and integer quotas are imposed on the unrestricted filling by IsLatin.",
+      "nonvacuity": "Every diagram in the source range has at least the two bottom rows of length three. The domain of a filling is thus genuinely populated.",
+      "quantifiers": "Each filling assigns an integer to every pair consisting of a row index and an in-range column index for that row.",
+      "scope_and_credit": "The diagram and type-of-filling conventions follow the paper’s §2 preliminaries, p. 3, and Definition 2.5, p. 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A column comparison for the same cell is consistent. Columns absent from a short row produce no cell or additional constraint.",
+      "clause": "row-and-column-distinctness",
+      "conclusion": "These two conjuncts impose the paper’s at-most-once condition for each integer in a row and in a column.",
+      "definitions": "The first conjunct forbids equal entries at different column indices in a row. The second forces the row indices to coincide when equal entries share a column index.",
+      "dependencies": "These are the first two conjuncts of IsLatin. The remaining conjunct prescribes the type independently.",
+      "hypotheses": "Only valid cells of the same left-aligned diagram are compared. Sharing a column is expressed by equal underlying column indices.",
+      "nonvacuity": "Every admitted shape has repeated opportunities for comparisons, including the first three columns shared by both bottom rows.",
+      "quantifiers": "Row injectivity ranges over the column indices of each row. Column injectivity compares all pairs of valid cells sharing a column index.",
+      "scope_and_credit": "The distinctness requirements implement Definition 2.5 of the six paper authors on p. 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Nonpositive symbols and symbols exceeding the longest row have quota zero. The longest row does contain its last positive symbol k.",
+      "clause": "conjugate-type-and-row-alphabet",
+      "conclusion": "Rows of length below s are already occupied by smaller symbols when proving row saturation in increasing symbol order. The quota for s and row distinctness then give exactly one s in every eligible row.",
+      "definitions": "The conjugate quota is the cardinality of row indices satisfying 1 ≤ s ≤ λᵢ. IsLatin counts exactly the cells assigned s and equates that cardinality to the quota.",
+      "dependencies": "The finite row and cell filters express the paper’s type directly. If each row contains its prescribed alphabet once, counting its contributions recovers the same quota.",
+      "hypotheses": "The multiplicity equations are conjoined with distinct entries in every row and column. The paper’s row-alphabet description follows from these conditions.",
+      "nonvacuity": "The domain is a fixed finite diagram and every entry is confined to the positive range up to k by its quota. The constraints therefore count a finite set of actual fillings.",
+      "quantifiers": "The actual occurrence count is required for every integer symbol. For positive symbols the prescribed count ranges over every row whose length reaches that symbol.",
+      "scope_and_credit": "The column height formula is in the preliminaries on p. 3. Definition 2.5 and the next paragraph on p. 4 identify the conjugate-type tableau and its row alphabet.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bottom rows are both of length three for every admitted k. Their positions differ and their entries in shared columns must remain distinct.",
+      "clause": "full-count-at-fixed-positions",
+      "conclusion": "The target uses the paper’s full LT count. Reduced counts in Proposition 4.8 are different quantities.",
+      "definitions": "LT is Nat.card of that subtype of functions on the fixed cells. Assignments are equal exactly when their entries coincide at all cell positions.",
+      "dependencies": "The count uses the diagram, literal cell functions, and IsLatin in Target.lean. The count is independent of any enumerator or later proof.",
+      "hypotheses": "The count incorporates the row and column restrictions and the conjugate multiplicities through IsLatin. Equal-length rows keep their own positions.",
+      "nonvacuity": "Only the symbols from one through k can occur on the finite diagram, so the subtype is finite. The source gives a concrete tableau at k = 6.",
+      "quantifiers": "The subtype ranges over every filling of the fixed shape and retains exactly those satisfying IsLatin.",
+      "scope_and_credit": "The full count LT is introduced in §4, p. 7. Proposition 4.8, p. 10, distinguishes full and reduced counts, including the effect of permuting equal-length rows.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exponent is two at the included endpoint k = 5. For k = 6 the expression is 576, matching the example immediately preceding Conjecture 6.3.",
+      "clause": "exact-count-conclusion",
+      "conclusion": "The proposition is the positive equality LT(λ) = 9 × 4^(k−3) as stated in Conjecture 6.3.",
+      "definitions": "The left side is the cardinality of the full tableau subtype. The right side is a natural number with base four, exponent k−3, and multiplier nine.",
+      "dependencies": "The equality depends on the local shape and IsLatin definitions through LT. The frozen target imports Mathlib and states the positive proposition without a proof.",
+      "hypotheses": "The only parameter hypothesis is 5 ≤ k. On this range k.toNat preserves k and the subtraction by three has its ordinary value.",
+      "nonvacuity": "The source gives an admissible k = 6 diagram and an explicit filling. The formula then asserts a specific census for every admissible k.",
+      "quantifiers": "The displayed equality is asserted for each integer k at least five, with a new shape and count at that k.",
+      "scope_and_credit": "The paper authors posed the conjecture in §6, p. 12. The complete affirmative Lean result is separately attributed to the pinned TrureTuring declaration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "81b8761d3522f488fa13efbc9a2b11bd22cd16c924b2857dd14ffb0b06ce7e0b",
+  "repository": "lean4human/L4H-20261210-082925-CE38-daugherty-latin-tableaux-conjecture63",
+  "reviewer_operation": "site-review-Kr4PF8EJV7gVtYwycLUpGqUImFxeEYLvE0doUPWmCIw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conjecture 6.3, printed and PDF p. 12, gives the full integer parameter range and ordered diagram, followed by one exact count equality. The paper’s preliminaries, Definition 2.5, §4 and Proposition 4.8 supply the fixed cells, integer entries, distinctness, conjugate quotas and full count. All six source clauses are anchored in the frozen manuscript and its Lean target. The row-alphabet sentence follows from the same quotas and row distinctness, and the equality retains the endpoint and the two distinct bottom rows. The paper’s other conjectures and the later TrureTuring proof carry separate attribution and scope.",
+  "source_digest": "c8b8e208c1b9a15267631c62fe911068da82ae0ca7601ad4bae86178a09b0dc8",
+  "target_id": "proposition"
+}

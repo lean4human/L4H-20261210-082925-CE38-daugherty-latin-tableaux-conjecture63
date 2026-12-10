@@ -1,0 +1,110 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $k\\ge 5$, let $\\lambda$ have one row of each length from $k$ down to $4$, followed by two rows of length $3$. Thus $\\lambda=(k,k-1,\\ldots,4,3,3)$.",
+      "id": "integer-parameter-and-shape",
+      "lean_fragment": "def DaughertyLatinTableaux.shape (k : ℕ) : List ℕ :=\n  ((List.range (k - 3)).map (· + 4)).reverse ++ [3, 3]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Such a tableau fills the fixed cells of the left-aligned Young diagram with integers.",
+      "id": "fixed-diagram-integer-fillings",
+      "lean_fragment": "abbrev DaughertyLatinTableaux.Cells (lam : List ℕ) := (i : Fin lam.length) × Fin lam[i]\n\n/-- A filling assigns an integer to each cell. -/\nabbrev DaughertyLatinTableaux.Filling (lam : List ℕ) :=\n  DaughertyLatinTableaux.Cells lam → ℤ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each row and each column has distinct entries.",
+      "id": "row-and-column-distinctness",
+      "lean_fragment": "(∀ i, Function.Injective (fun j => T ⟨i, j⟩)) ∧\n  (∀ (i i' : Fin lam.length) (j : Fin lam[i]) (j' : Fin lam[i']),\n    j.val = j'.val → T ⟨i, j⟩ = T ⟨i', j'⟩ → i = i')",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $s$, the symbol $s$ occurs exactly $\\lambda^\\prime_s=\\#\\{i:\\lambda_i\\ge s\\}$ times. The multiplicity is zero for every nonpositive integer. Equivalently, row $i$ contains exactly $1,\\ldots,\\lambda_i$ and each column has distinct entries.",
+      "id": "conjugate-type-and-row-alphabet",
+      "lean_fragment": "def DaughertyLatinTableaux.conjugate (lam : List ℕ) (s : ℤ) : ℕ :=\n  (Finset.univ.filter (fun i : Fin lam.length => 1 ≤ s ∧ s ≤ (lam[i] : ℤ))).card\n\n/-- No repetitions in rows or columns, with all conjugate multiplicities prescribed. -/\ndef DaughertyLatinTableaux.IsLatin (lam : List ℕ)\n    (T : DaughertyLatinTableaux.Filling lam) : Prop :=\n  (∀ i, Function.Injective (fun j => T ⟨i, j⟩)) ∧\n  (∀ (i i' : Fin lam.length) (j : Fin lam[i]) (j' : Fin lam[i']),\n    j.val = j'.val → T ⟨i, j⟩ = T ⟨i', j'⟩ → i = i') ∧\n  (∀ s : ℤ, (Finset.univ.filter (fun c : DaughertyLatinTableaux.Cells lam => T c = s)).card =\n    DaughertyLatinTableaux.conjugate lam s)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Fillings are distinguished by their entries at the fixed cell positions, including those in the two rows of length $3$.",
+      "id": "full-count-at-fixed-positions",
+      "lean_fragment": "noncomputable def DaughertyLatinTableaux.LT (k : ℕ) : ℕ :=\n  Nat.card {T : DaughertyLatinTableaux.Filling (DaughertyLatinTableaux.shape k) //\n    DaughertyLatinTableaux.IsLatin (DaughertyLatinTableaux.shape k) T}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\operatorname{LT}(\\lambda)=9\\cdot 4^{k-3}.$$",
+      "id": "exact-count-conclusion",
+      "lean_fragment": "  ∀ k : ℤ, 5 ≤ k → DaughertyLatinTableaux.LT k.toNat = 9 * 4 ^ (k.toNat - 3)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a8717cbf6244ce609302b2a31cb9d087b959860f",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition captures the count of every conjugate-type Latin tableau of the fixed diagram with row lengths k down to four, then three and three, for all integers k at least five.",
+      "credit": "Spencer Daugherty, Michaela Fahnestock, Shawn Huxtable, Michael Larson, Nourah Al Munayes, and Storey Peacock posed Conjecture 6.3. The complete affirmative formal proof is separately credited to TrureTuring at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "The paper studies when wide partitions admit Latin tableaux and how many such tableaux there are. This family asks for a uniform exact count that implies existence at every parameter in its range.",
+      "statement": "For every integer $k\\ge 5$, let $\\lambda$ have one row of each length from $k$ down to $4$, followed by two rows of length $3$. Thus $\\lambda=(k,k-1,\\ldots,4,3,3)$. Prove that \n\n$$\\operatorname{LT}(\\lambda)=9\\cdot 4^{k-3}.$$",
+      "title": "Daugherty et al., Counting and Constructing Latin Tableaux, Conjecture 6.3"
+    },
+    "zh": {
+      "contribution": "冻结命题对所有不小于五的整数参数，刻画了行长从 k 逐一递减至四、末尾接两个长度三的固定杨图上，共轭类型拉丁表的总数。",
+      "credit": "Spencer Daugherty、Michaela Fahnestock、Shawn Huxtable、Michael Larson、Nourah Al Munayes 和 Storey Peacock 在论文中提出猜想 6.3。完整的正向形式化解答归于固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 上的 TrureTuring。",
+      "motivation": "论文研究宽分拆何时容许拉丁表，以及此类表的计数。这族杨图的统一精确计数也给出了整个参数范围内拉丁表的存在性。",
+      "statement": "对任意整数 $k\\ge 5$，令分拆 $\\lambda$ 的行长从 $k$ 到 $4$ 逐一递减，最后再接两个长度为 $3$ 的行，即 $\\lambda=(k,k-1,\\ldots,4,3,3)$。证明\n\n$$\\operatorname{LT}(\\lambda)=9\\cdot 4^{k-3}.$$",
+      "title": "Daugherty 等人《拉丁表的计数与构造》猜想 6.3"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-082925-CE38-daugherty-latin-tableaux-conjecture63",
+  "review_scope": {
+    "boundary_cases": "At k = 5 the shape is (5,4,3,3), the exponent is two and the two bottom positions remain distinct. The lower bound excludes smaller parameters and every symbol outside one through k has zero multiplicity.",
+    "correspondence": {
+      "conclusion": "The full tableau count at the specified partition equals nine times four raised to the exponent k−3.",
+      "correspondence": "The range in shape gives exactly the descending row lengths followed by the two bottom rows. Fin indices provide fixed cells, the IsLatin conjuncts enforce the Latin conditions and Nat.card gives the full count.",
+      "definitions": "§2 on p. 3 defines the diagram and conjugate column heights. Definition 2.5 and its following paragraph on p. 4 give the integer fillings and type. §4 on p. 7 defines LT and Proposition 4.8 on p. 10 distinguishes reduced counts.",
+      "hypotheses": "The admissible values are all integers k with 5 ≤ k. The partition is determined by k. The Latin conditions restrict the counted fillings by row distinctness, column distinctness and type.",
+      "reviewer": "site-review-Kr4PF8EJV7gVtYwycLUpGqUImFxeEYLvE0doUPWmCIw",
+      "scope": "This review covers the positive proposition of Conjecture 6.3 in the fixed paper version and the frozen repository. The paper authors posed the conjecture and the pinned TrureTuring theorem supplies the later proof.",
+      "source_statement": "arXiv:2610.29291v1, §6, Conjecture 6.3, printed and PDF p. 12, asks for the exact full count for the partition given by k down to four and then two threes, with k at least five."
+    },
+    "dependencies": "The frozen proposition imports Mathlib and introduces its own definitions of shape, cells and count. The TrureTuring revision is used by the separate Solution.lean to prove the proposition.",
+    "domains": "The outer variable is an integer, the admissible shape is a list of positive natural row lengths, cells are dependently indexed, each cell value is an integer, and the count is a natural number.",
+    "nonvacuity": "Five is an allowed parameter and the paper displays a specific filling at k = 6. The prescribed multiplicities bound all entries, so the finite cardinality is a meaningful count.",
+    "preparer": "site-publication-a8717cbf6244ce609302b2a31cb9d087b959860f",
+    "reviewer": "site-review-Kr4PF8EJV7gVtYwycLUpGqUImFxeEYLvE0doUPWmCIw",
+    "source_sha256": "c8b8e208c1b9a15267631c62fe911068da82ae0ca7601ad4bae86178a09b0dc8",
+    "target_digest": "706c6329327d14905a3c5ad03e0c17b3ac0030d5f6425e8d2da23d9af6203f51"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Spencer Daugherty",
+      "Michaela Fahnestock",
+      "Shawn Huxtable",
+      "Michael Larson",
+      "Nourah Al Munayes",
+      "Storey Peacock"
+    ],
+    "locator": "§6, Conjecture 6.3, printed and PDF p. 12.",
+    "path": "README.md",
+    "prior_credit": "Daugherty, Fahnestock, Huxtable, Larson, Al Munayes, and Peacock posed Conjecture 6.3 in arXiv:2610.29291v1. The cited TrureTuring theorem Counting.conjecture63_integer proves the complete count for every integer parameter in the source range.",
+    "revision": "a8717cbf6244ce609302b2a31cb9d087b959860f",
+    "sha256": "c8b8e208c1b9a15267631c62fe911068da82ae0ca7601ad4bae86178a09b0dc8"
+  },
+  "source_digest": "c8b8e208c1b9a15267631c62fe911068da82ae0ca7601ad4bae86178a09b0dc8",
+  "sources": {
+    "README.md": {
+      "sha256": "c8b8e208c1b9a15267631c62fe911068da82ae0ca7601ad4bae86178a09b0dc8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The cells of a fixed left-aligned Young diagram. -/\nabbrev DaughertyLatinTableaux.Cells (lam : List ℕ) := (i : Fin lam.length) × Fin lam[i]\n\n/-- A filling assigns an integer to each cell. -/\nabbrev DaughertyLatinTableaux.Filling (lam : List ℕ) :=\n  DaughertyLatinTableaux.Cells lam → ℤ\n\n/-- Rows of lengths k down to 4, followed by two rows of length 3. -/\ndef DaughertyLatinTableaux.shape (k : ℕ) : List ℕ :=\n  ((List.range (k - 3)).map (· + 4)).reverse ++ [3, 3]\n\n/-- The required multiplicity of each integer symbol in the conjugate type. -/\ndef DaughertyLatinTableaux.conjugate (lam : List ℕ) (s : ℤ) : ℕ :=\n  (Finset.univ.filter (fun i : Fin lam.length => 1 ≤ s ∧ s ≤ (lam[i] : ℤ))).card\n\n/-- No repetitions in rows or columns, with all conjugate multiplicities prescribed. -/\ndef DaughertyLatinTableaux.IsLatin (lam : List ℕ)\n    (T : DaughertyLatinTableaux.Filling lam) : Prop :=\n  (∀ i, Function.Injective (fun j => T ⟨i, j⟩)) ∧\n  (∀ (i i' : Fin lam.length) (j : Fin lam[i]) (j' : Fin lam[i']),\n    j.val = j'.val → T ⟨i, j⟩ = T ⟨i', j'⟩ → i = i') ∧\n  (∀ s : ℤ, (Finset.univ.filter (fun c : DaughertyLatinTableaux.Cells lam => T c = s)).card =\n    DaughertyLatinTableaux.conjugate lam s)\n\n/-- The full count of fillings, with each cell in its fixed position. -/\nnoncomputable def DaughertyLatinTableaux.LT (k : ℕ) : ℕ :=\n  Nat.card {T : DaughertyLatinTableaux.Filling (DaughertyLatinTableaux.shape k) //\n    DaughertyLatinTableaux.IsLatin (DaughertyLatinTableaux.shape k) T}\n\n/-- Counting and Constructing Latin Tableaux, Conjecture 6.3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℤ, 5 ≤ k → DaughertyLatinTableaux.LT k.toNat = 9 * 4 ^ (k.toNat - 3)\n",
+    "state": "preparing",
+    "target_digest": "706c6329327d14905a3c5ad03e0c17b3ac0030d5f6425e8d2da23d9af6203f51"
+  },
+  "target_id": "proposition"
+}
