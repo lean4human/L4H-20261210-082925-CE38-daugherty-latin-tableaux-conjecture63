@@ -24,6 +24,30 @@
           "value": "这一公式给出这族形状的拉丁表精确数目，并表明在顶部添入下一个更长的行时，填法总数变为原来的四倍。"
         }
       },
+      "review": {
+        "boundary_cases": "At k = 5 the shape is (5,4,3,3), the exponent is two and the two bottom positions remain distinct. The lower bound excludes smaller parameters and every symbol outside one through k has zero multiplicity.",
+        "correspondence": {
+          "conclusion": "The full tableau count at the specified partition equals nine times four raised to the exponent k−3.",
+          "correspondence": "The range in shape gives exactly the descending row lengths followed by the two bottom rows. Fin indices provide fixed cells, the IsLatin conjuncts enforce the Latin conditions and Nat.card gives the full count.",
+          "definitions": "§2 on p. 3 defines the diagram and conjugate column heights. Definition 2.5 and its following paragraph on p. 4 give the integer fillings and type. §4 on p. 7 defines LT and Proposition 4.8 on p. 10 distinguishes reduced counts.",
+          "hypotheses": "The admissible values are all integers k with 5 ≤ k. The partition is determined by k. The Latin conditions restrict the counted fillings by row distinctness, column distinctness and type.",
+          "reviewer": "site-review-Kr4PF8EJV7gVtYwycLUpGqUImFxeEYLvE0doUPWmCIw",
+          "scope": "This review covers the positive proposition of Conjecture 6.3 in the fixed paper version and the frozen repository. The paper authors posed the conjecture and the pinned TrureTuring theorem supplies the later proof.",
+          "source_statement": "arXiv:2610.29291v1, §6, Conjecture 6.3, printed and PDF p. 12, asks for the exact full count for the partition given by k down to four and then two threes, with k at least five."
+        },
+        "dependencies": "The frozen proposition imports Mathlib and introduces its own definitions of shape, cells and count. The TrureTuring revision is used by the separate Solution.lean to prove the proposition.",
+        "domains": "The outer variable is an integer, the admissible shape is a list of positive natural row lengths, cells are dependently indexed, each cell value is an integer, and the count is a natural number.",
+        "evidence": {
+          "audit_sha256": "58b060c098f4ca3906795d3d477e52d66d58e135d047ddde278718a563501aa6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "81b8761d3522f488fa13efbc9a2b11bd22cd16c924b2857dd14ffb0b06ce7e0b"
+        },
+        "nonvacuity": "Five is an allowed parameter and the paper displays a specific filling at k = 6. The prescribed multiplicities bound all entries, so the finite cardinality is a meaningful count.",
+        "preparer": "site-publication-a8717cbf6244ce609302b2a31cb9d087b959860f",
+        "reviewer": "site-review-Kr4PF8EJV7gVtYwycLUpGqUImFxeEYLvE0doUPWmCIw",
+        "source_sha256": "c8b8e208c1b9a15267631c62fe911068da82ae0ca7601ad4bae86178a09b0dc8",
+        "target_digest": "706c6329327d14905a3c5ad03e0c17b3ac0030d5f6425e8d2da23d9af6203f51"
+      },
       "source": {
         "authors": [
           "Spencer Daugherty",
@@ -39,7 +63,7 @@
         "revision": "a8717cbf6244ce609302b2a31cb9d087b959860f",
         "sha256": "c8b8e208c1b9a15267631c62fe911068da82ae0ca7601ad4bae86178a09b0dc8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "706c6329327d14905a3c5ad03e0c17b3ac0030d5f6425e8d2da23d9af6203f51"
     }
   }
